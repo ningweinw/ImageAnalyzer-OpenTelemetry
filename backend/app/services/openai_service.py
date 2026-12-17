@@ -1,12 +1,10 @@
 import base64
-import logging
 
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from openai import OpenAI
 
 from app.config import settings
-
-logger = logging.getLogger(__name__)
+from app.logging_config import logger
 
 
 class OpenAIService:
@@ -72,6 +70,19 @@ class OpenAIService:
         except Exception as exc:
             logger.error("OpenAI SDK request failed: %s", exc)
             raise RuntimeError("OpenAI request failed.") from exc
+
+        # Send customEvent capturing token usages
+        logger.info(
+            "OpenAI Responses API",
+            extra={
+                "microsoft.custom_event.name": "OpenAI-Responses-API",
+                "model": deployment,
+                "status": getattr(response, "status", None),
+                "input_tokens": getattr(response, "usage.input_tokens", None),
+                "output_tokens": getattr(response, "usage.output_tokens", None),
+                "total_tokens": getattr(response, "usage.total_tokens", None),
+            },
+        )
 
         if hasattr(response, "model_dump_json"):
             logger.info("OpenAI raw response: %s", response.model_dump_json(indent=2))

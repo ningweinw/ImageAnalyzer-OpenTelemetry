@@ -23,10 +23,14 @@ class Settings:
     def __init__(self) -> None:
         self.openai_endpoint = os.getenv("OPENAI_ENDPOINT", "").strip()
         self.model_deployment_name = os.getenv("MODEL_DEPLOYMENT_NAME", "").strip()
+        self.azure_monitor_connection_string = os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING", "").strip()
+        print("OpenAI Endpoint:", self.openai_endpoint)
+        print("Model Deployment Name:", self.model_deployment_name)
+        print("Azure Monitor Connection String:", self.azure_monitor_connection_string)
 
     @property
     def has_required_values(self) -> bool:
-        return bool(self.openai_endpoint and self.model_deployment_name)
+        return bool(self.openai_endpoint and self.model_deployment_name and self.azure_monitor_connection_string)
 
 
 settings = Settings()
