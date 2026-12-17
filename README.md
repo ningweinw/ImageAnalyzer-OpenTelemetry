@@ -1,4 +1,4 @@
-# AI WebApp Analyze Image (Python)
+# AI WebApp Analyze Image with OpenTelemetry (Python)
 
 This project implements an MVP image analysis web app with:
 - Frontend: React + Tailwind CSS
@@ -6,6 +6,7 @@ This project implements an MVP image analysis web app with:
 - AI service: Microsoft Foundry
 - Inference API: OpenAI Responses API
 - SDK: OpenAI Python SDK (OpenAI client)
+- OpenTelemetry
 
 ## Features
 - Upload JPG/PNG image (max 10 MB)
@@ -14,6 +15,7 @@ This project implements an MVP image analysis web app with:
 - Show markdown analysis result
 - Disable interactions and show spinner while analysis runs
 - Log main steps and errors to stdout
+- Log custom events, custom metric, nested spans
 
 ## Repository Layout
 - `frontend/`: React application
